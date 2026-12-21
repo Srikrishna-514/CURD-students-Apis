@@ -30,33 +30,37 @@ router.post("/addStudents", async (req, res) => {
     });
   }
 });
-router.put("/updateStudent", async (req, res) => {
+//
+
+router.put("/updateStudents/:id", async (req, res) => {
   try {
-    const { name, id } = req.body;
-    const update = await studentModel.findOneAndUpdate(
-      { _id: id },
-      { name: name },
-      {
-        new: true,
-        runValidators: true,
-      },
+    const { id } = req.params;
+    const { name } = req.body;
+
+    const data = await studentModel.findByIdAndUpdate(
+      id,
+      { name },
+      { new: true, runValidators: true },
     );
-    if (!update) {
+
+    if (!data) {
       return res.status(404).json({
         message: "Student not found",
       });
     }
+
     res.status(200).json({
-      status: "Updated Successfully",
-      info: update,
+      message: "Student updated successfully",
+      student: data,
     });
   } catch (error) {
     res.status(500).json({
-      message: "Error Update Student",
+      message: "Error updating student",
       error: error.message,
     });
   }
 });
+
 router.delete("/deleteStudents", async (req, res) => {
   try {
     const { name } = req.body;
