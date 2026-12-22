@@ -10,15 +10,18 @@ dotenv.config();
 const app = express();
 connectDB();
 
-app.use(
+(app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://curd-students-apis-1.onrender.com",
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type"],
   }),
-);
-//built in middleware
-app.use(express.json());
+),
+  //built in middleware
+  app.use(express.json()));
 app.use(express.urlencoded());
 //routes
 app.use("/api", router);
