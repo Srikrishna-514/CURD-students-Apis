@@ -10,20 +10,18 @@ dotenv.config();
 const app = express();
 connectDB();
 
-(app.use(
-  cors({
-    origin: [
-      "http://localhost:5173",
-      "https://curd-students-apis-1.onrender.com",
-      "https://sample-student-curd-client.vercel.app/",
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
-  }),
-),
-  //built in middleware
-  app.use(express.json()));
-app.use(express.urlencoded());
+const corsOptions = {
+  origin: [
+    "http://localhost:5173",
+    "https://sample-student-curd-client.vercel.app",
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
+};
+
+app.use(cors(corsOptions));
+//built in middleware
+(app.use(express.json()), app.use(express.urlencoded()));
 //routes
 app.use("/api", router);
 //default route
