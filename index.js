@@ -15,6 +15,7 @@ connectDB();
     origin: [
       "http://localhost:5173",
       "https://curd-students-apis-1.onrender.com",
+      "https://sample-student-curd-client.vercel.app/",
     ],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type"],
